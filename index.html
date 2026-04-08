@@ -131,7 +131,6 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
   import { getDatabase, ref, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-database.js";
 
-  // Configuração extraída do seu print
   const firebaseConfig = {
     apiKey: "AIzaSyA4b4--Z8zxR__fbtKEvfiOZZuvZkWYSro",
     authDomain: "switchs-escolas.firebaseapp.com",
@@ -146,19 +145,22 @@
   const db = getDatabase(app);
 
   let incidentesAtuais = {};
-  let dicionarioEscolas = JSON.parse(localStorage.getItem('noc_dicionario')) || {
-    "902385": "NAIR HANNICKEL ROMARO",
-    "5502": "BELEM DA SERRA",
-    "923643": "MARIA ZEZA GOMES DE OLIVEIRA"
-  };
+  let dicionarioEscolas = {};
 
-  // ESCUTA O BANCO DE DADOS EM TEMPO REAL
+  // 1. ESCUTA OS NOMES DAS ESCOLAS (Dicionário na Nuvem)
+  onValue(ref(db, 'dicionario_escolas'), (snapshot) => {
+    if (snapshot.exists()) {
+      dicionarioEscolas = snapshot.val();
+      atualizarDashboard(incidentesAtuais); // Atualiza a tela se os nomes chegarem depois
+    }
+  });
+
+  // 2. ESCUTA OS INCIDENTES EM TEMPO REAL
   onValue(ref(db, 'incidentes'), (snapshot) => {
     incidentesAtuais = snapshot.val() || {};
     atualizarDashboard(incidentesAtuais);
   });
 
-  // Funções Globais anexadas ao Window (Necessário por usar type="module")
   window.toggleTheme = () => {
     const html = document.documentElement;
     html.setAttribute('data-bs-theme', html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark');
@@ -166,11 +168,10 @@
 
   window.toggleImportacao = () => {
     const area = document.getElementById('area-importacao');
-    const btn = document.getElementById('btnImportar');
     if (area.style.display === 'none' || area.style.display === '') {
-      area.style.display = 'block'; btn.classList.add('active');
+      area.style.display = 'block';
     } else {
-      area.style.display = 'none'; btn.classList.remove('active');
+      area.style.display = 'none';
     }
   };
 
@@ -182,24 +183,32 @@
 
   window.carregarTextoDicionario = () => {
     let texto = "";
-    for (let cie in dicionarioEscolas) texto += `${cie};${dicionarioEscolas[cie]}\n`;
+    for (let cie in dicionarioEscolas) {
+      texto += `${cie};${dicionarioEscolas[cie]}\n`;
+    }
     document.getElementById('textoDicionario').value = texto;
   };
 
+  // 3. SALVA O DICIONÁRIO NO FIREBASE (Para todos verem)
   window.salvarDicionario = () => {
     const linhas = document.getElementById('textoDicionario').value.split('\n');
     let novoDicionario = {};
     linhas.forEach(linha => {
-      let partes = linha.split(';');
+      // Aceita separação por Ponto e Vírgula (;) ou por Tabulação (copiado direto do Excel)
+      let delimitador = linha.includes('\t') ? '\t' : ';';
+      let partes = linha.split(delimitador);
+      
       if (partes.length >= 2) {
         let cie = partes[0].trim().replace(/^0+/, ''); 
         let nome = partes[1].trim().toUpperCase();
         if (cie && nome) novoDicionario[cie] = nome;
       }
     });
-    dicionarioEscolas = novoDicionario;
-    localStorage.setItem('noc_dicionario', JSON.stringify(dicionarioEscolas));
-    atualizarDashboard(incidentesAtuais);
+
+    // Envia o dicionário corrigido para a nuvem!
+    set(ref(db, 'dicionario_escolas'), novoDicionario).then(() => {
+        alert("Lista de Escolas salva na nuvem com sucesso! Toda a equipe já pode ver os nomes.");
+    }).catch(erro => alert("Erro ao salvar: " + erro));
   };
 
   window.processarZabbix = () => {
@@ -236,28 +245,23 @@
       }
     }
 
-    // Preserva as observações antigas se a escola ainda estiver offline
     for(let cie in novosIncidentes) {
       if(incidentesAtuais[cie] && incidentesAtuais[cie].obs) {
         novosIncidentes[cie].obs = incidentesAtuais[cie].obs;
       }
     }
 
-    // Envia tudo para o Firebase
     set(ref(db, 'incidentes'), novosIncidentes);
-    
     document.getElementById('csvInput').value = '';
     window.toggleImportacao(); 
   };
 
   window.salvarObs = (cie, btnContext) => {
     const texto = document.getElementById('input_' + cie).value;
-    
-    // Atualiza APENAS a observação desta escola específica no Firebase
     update(ref(db, 'incidentes/' + cie), { obs: texto });
     
     const textoOriginal = btnContext.innerText;
-    btnContext.innerHTML = "✅ Salvo";
+    btnContext.innerHTML = "✅";
     btnContext.classList.replace('btn-secondary', 'btn-success');
     setTimeout(() => {
       btnContext.innerText = textoOriginal;
