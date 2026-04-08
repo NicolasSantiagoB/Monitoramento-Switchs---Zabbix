@@ -7,31 +7,78 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <style>
+    /* Temas */
     [data-bs-theme="dark"] {
-      --bg-main: #0B1120; --bg-card: #111827; --border-color: #1F2937;
-      --text-main: #F3F4F6; --sidebar-bg: #0f172a; --kpi-bg: #1a2234; --input-bg: #000;
+      --bg-main: #060b14; --bg-card: #0f172a; --border-color: #1e293b;
+      --text-main: #f8fafc; --sidebar-bg: #0b1120; --kpi-bg: #1e293b; --input-bg: #000;
     }
     [data-bs-theme="light"] {
-      --bg-main: #f8f9fa; --bg-card: #ffffff; --border-color: #dee2e6;
-      --text-main: #212529; --sidebar-bg: #e9ecef; --kpi-bg: #f1f3f5; --input-bg: #ffffff;
+      --bg-main: #f8f9fa; --bg-card: #ffffff; --border-color: #e2e8f0;
+      --text-main: #0f172a; --sidebar-bg: #f1f5f9; --kpi-bg: #e2e8f0; --input-bg: #ffffff;
     }
+    
     body { background-color: var(--bg-main); color: var(--text-main); font-family: 'Segoe UI', system-ui, sans-serif; transition: 0.3s; margin: 0; overflow-x: hidden; }
+    
+    /* Layout */
     .layout-wrapper { display: flex; min-height: 100vh; }
-    .sidebar { width: 280px; background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 20px; position: fixed; height: 100vh; }
+    .sidebar { width: 280px; background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 20px; position: fixed; height: 100vh; z-index: 10; }
     .main-content { margin-left: 280px; flex-grow: 1; padding: 30px; width: calc(100% - 280px); }
-    .nav-btn { display: block; width: 100%; text-align: left; padding: 12px 20px; margin-bottom: 10px; background: transparent; border: 1px solid transparent; color: var(--text-main); border-radius: 8px; font-weight: 600; transition: 0.2s; }
+    
+    /* Botões da Sidebar */
+    .nav-btn { display: block; width: 100%; text-align: left; padding: 14px 20px; margin-bottom: 12px; background: transparent; border: 1px solid transparent; color: var(--text-main); border-radius: 8px; font-weight: 700; transition: 0.2s; }
     .nav-btn:hover { background-color: rgba(108, 117, 125, 0.1); border-color: var(--border-color); }
-    .nav-btn.active { background-color: #3B82F6; color: #fff; border-color: #2563eb; }
-    .card-custom { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-    textarea.csv-input { background: var(--input-bg); border: 1px solid var(--border-color); color: #10B981; font-family: monospace; font-size: 0.85rem; }
-    .kpi-title { font-size: 0.85rem; font-weight: 600; color: #6c757d; letter-spacing: 1px; }
-    .kpi-value { font-size: 3.5rem; font-weight: 700; line-height: 1; margin-top: 10px; }
+    .nav-btn.active { background-color: #3b82f6; color: #fff; border-color: #2563eb; }
+    
+    /* Cards e Inputs */
+    .card-custom { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; }
+    textarea.csv-input { background: var(--input-bg); border: 1px solid var(--border-color); color: #10b981; font-family: monospace; font-size: 0.9rem; font-weight: bold; }
+    textarea.csv-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25); outline: none; }
+    
+    /* KPIs */
+    .kpi-title { font-size: 0.9rem; font-weight: 800; color: #64748b; letter-spacing: 1px; }
+    .kpi-value { font-size: 4rem; font-weight: 900; line-height: 1; margin-top: 10px; }
+    
+    /* Tabela */
     .table-custom { --bs-table-bg: transparent; --bs-table-color: var(--text-main); margin: 0; }
-    .table-custom th { color: #6c757d; font-weight: 600; border-bottom: 1px solid var(--border-color); padding: 15px; }
+    .table-custom th { color: #64748b; font-weight: 800; border-bottom: 2px solid var(--border-color); padding: 15px; font-size: 0.85rem; text-transform: uppercase; }
     .table-custom td { border-bottom: 1px solid var(--border-color); vertical-align: middle; padding: 15px; }
-    .badge-eq { background-color: rgba(239,68,68,0.15); color: #EF4444; border: 1px solid rgba(239,68,68,0.3); padding: 5px 10px; border-radius: 6px; font-weight: bold; display: inline-block; margin: 2px;}
-    .input-obs { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 6px; width: 100%; padding: 8px 12px; font-size: 0.85rem; }
-    .sync-badge { font-size: 0.75rem; padding: 4px 8px; border-radius: 12px; background: rgba(16, 185, 129, 0.2); color: #10B981; border: 1px solid #10B981; }
+    
+    /* TIPOGRAFIA BRANCA E FORTE (Escola e CIE) */
+    .cie-text { font-size: 1.1rem; font-weight: 900; color: #ffffff; letter-spacing: 1px; }
+    .escola-text { font-size: 1.1rem; font-weight: 900; color: #ffffff; }
+    
+    /* BADGES (Equipamento - Estilo NOC Neon Escuro) */
+    .badge-eq { 
+      background-color: rgba(239, 68, 68, 0.1); /* Fundo quase preto/avermelhado */
+      color: #ef4444; /* Texto vermelho neon */
+      border: 1px solid rgba(239, 68, 68, 0.4); /* Borda vermelha sutil */
+      padding: 6px 12px; 
+      border-radius: 6px; 
+      font-weight: 800; 
+      font-size: 0.9rem; 
+      display: inline-block; 
+      margin: 3px; /* Evita que fiquem grudados */
+    }
+    
+    /* BADGES (Tempo Transparente Borda Amarela) */
+    .badge-time { 
+      background-color: transparent; 
+      color: #fbbf24; 
+      border: 1px solid rgba(245, 158, 11, 0.4); 
+      padding: 6px 12px; 
+      border-radius: 6px; 
+      font-weight: 800; 
+      font-size: 0.9rem; 
+      display: inline-block; 
+      margin: 3px; /* Alinha perfeitamente com os switches */
+      width: fit-content;
+    }
+    
+    /* Input de Observação */
+    .input-obs { background: var(--bg-main); border: 2px solid var(--border-color); color: var(--text-main); border-radius: 8px; width: 100%; padding: 10px 14px; font-size: 0.95rem; font-weight: 600; }
+    .input-obs:focus { outline: none; border-color: #3b82f6; }
+    
+    .sync-badge { font-size: 0.8rem; font-weight: 700; padding: 6px 12px; border-radius: 20px; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
   </style>
 </head>
 <body>
@@ -39,46 +86,47 @@
 <div class="layout-wrapper">
   <div class="sidebar">
     <div class="mb-5 text-center mt-3">
-      <h4 class="fw-bold mb-1 text-primary">NOC TI</h4>
-      <span class="text-secondary" style="font-size: 0.8rem; letter-spacing: 1px;">DIRETORIA DE ENSINO</span>
+      <h3 class="fw-bold mb-1 text-primary">NOC TI</h3>
+      <span class="text-secondary fw-bold" style="font-size: 0.75rem;">DIRETORIA DE ENSINO</span>
     </div>
+    
     <div class="mb-auto">
-      <p class="text-secondary small fw-bold mb-3 ps-2">OPERAÇÕES</p>
+      <p class="text-secondary small fw-bold mb-3 ps-2">PAINEL DE CONTROLE</p>
       <button class="nav-btn" id="btnImportar" onclick="toggleImportacao()">📥 Importar Zabbix</button>
       <button class="nav-btn" data-bs-toggle="modal" data-bs-target="#modalEscolas" onclick="carregarTextoDicionario()">🏫 Gerenciar Unidades</button>
-      <button class="nav-btn" onclick="limparDados()">🧹 Limpar Painel</button>
     </div>
+    
     <div class="mt-auto border-top border-secondary pt-4 text-center">
-      <span class="sync-badge d-inline-block mb-3">🟢 Sincronizado em Tempo Real</span>
-      <button class="nav-btn" onclick="toggleTheme()">🌓 Alternar Tema</button>
+      <div class="sync-badge d-inline-block mb-4">🟢 Sincronizado na Nuvem</div>
+      <button class="nav-btn text-center" style="background: var(--bg-card);" onclick="toggleTheme()">🌓 Modo Escuro/Claro</button>
     </div>
   </div>
 
   <div class="main-content">
     <div class="d-flex justify-content-between align-items-end mb-4">
       <div>
-        <h2 class="fw-bold mb-0">Painel de Incidentes</h2>
-        <span class="text-secondary">Visão geral do status de comunicação dos equipamentos.</span>
+        <h2 class="fw-bold mb-0 text-white">Painel de Incidentes</h2>
+        <span class="text-secondary fw-semibold">Monitoramento em Tempo Real</span>
       </div>
     </div>
 
-    <div id="area-importacao" class="card-custom mb-4" style="border-left: 4px solid #3B82F6; display: none;">
+    <div id="area-importacao" class="card-custom mb-4" style="border-left: 5px solid #3b82f6; display: none;">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <h6 class="mb-0 fw-bold">1. Cole os dados do Zabbix</h6>
-        <button class="btn btn-primary fw-bold px-4" onclick="processarZabbix()">PROCESSAR E ATUALIZAR TODOS</button>
+        <h6 class="mb-0 fw-bold text-white">COLE OS DADOS DO ZABBIX</h6>
+        <button class="btn btn-primary fw-bold px-4" onclick="processarZabbix()">PROCESSAR DADOS DA REDE</button>
       </div>
-      <textarea id="csvInput" class="form-control csv-input" rows="4" placeholder='"Severidade","Hora",...,"Host","Incidente","Duração"...'></textarea>
+      <textarea id="csvInput" class="form-control csv-input" rows="5" placeholder='"Severidade","Hora",...,"Host","Incidente","Duração"'></textarea>
     </div>
 
     <div class="row g-4 mb-4">
       <div class="col-md-6">
-        <div class="card-custom text-center py-4" style="background-color: var(--kpi-bg);">
+        <div class="card-custom text-center py-4" style="border-top: 4px solid #3b82f6;">
           <div class="kpi-title">TOTAL DE UNIDADES NA BASE</div>
           <div class="kpi-value text-primary">67</div>
         </div>
       </div>
       <div class="col-md-6">
-        <div class="card-custom text-center py-4" style="background-color: var(--kpi-bg);">
+        <div class="card-custom text-center py-4" style="border-top: 4px solid #ef4444;">
           <div class="kpi-title">UNIDADES AFETADAS (OFFLINE)</div>
           <div id="kpi-afetadas" class="kpi-value text-danger">0</div>
         </div>
@@ -86,22 +134,22 @@
     </div>
 
     <div class="card-custom p-0 overflow-hidden">
-      <div class="p-3 border-bottom" style="border-color: var(--border-color) !important; background-color: rgba(239,68,68,0.05);">
-        <h6 class="m-0 fw-bold text-danger">⚠️ EQUIPAMENTOS OFFLINE DETECTADOS</h6>
+      <div class="p-4 border-bottom" style="border-color: var(--border-color) !important; background-color: rgba(239,68,68,0.08);">
+        <h6 class="m-0 fw-bold text-danger">⚠️ RELATÓRIO DE QUEDAS</h6>
       </div>
       <div class="table-responsive">
         <table class="table table-custom table-hover m-0">
-          <thead style="background-color: rgba(0,0,0,0.2);">
+          <thead style="background-color: rgba(0,0,0,0.15);">
             <tr>
-              <th style="width: 8%;">CIE</th>
-              <th style="width: 27%;">NOME DA ESCOLA</th>
-              <th style="width: 15%;">EQUIPAMENTO</th>
-              <th style="width: 15%;">DURAÇÃO</th>
-              <th style="width: 35%;">JUSTIFICATIVA / ACOMPANHAMENTO</th>
+              <th style="width: 10%;">CIE</th>
+              <th style="width: 30%;">UNIDADE ESCOLAR</th>
+              <th style="width: 20%;">EQUIPAMENTO</th>
+              <th style="width: 15%;">TEMPO OFFLINE</th>
+              <th style="width: 25%;">JUSTIFICATIVA DA EQUIPE</th>
             </tr>
           </thead>
           <tbody id="tabela-corpo">
-            <tr><td colspan="5" class="text-center text-secondary py-5">Carregando dados da rede...</td></tr>
+            <tr><td colspan="5" class="text-center text-secondary py-5 fw-bold">Conectando ao banco de dados em tempo real...</td></tr>
           </tbody>
         </table>
       </div>
@@ -113,15 +161,15 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content" style="background-color: var(--bg-card); color: var(--text-main);">
       <div class="modal-header border-secondary">
-        <h5 class="modal-title fw-bold">🏫 Cadastrar Dicionário de Escolas</h5>
+        <h5 class="modal-title fw-bold text-white">🏫 Cadastrar Dicionário de Escolas</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
-        <p class="text-secondary small">Cole a sua planilha com as 67 escolas no formato <b>CIE;Nome da Escola</b>.</p>
+        <p class="text-secondary small fw-bold">Cole a sua planilha com as 67 escolas no formato CIE;Nome da Escola.</p>
         <textarea id="textoDicionario" class="form-control csv-input" rows="12"></textarea>
       </div>
       <div class="modal-footer border-secondary">
-        <button type="button" class="btn btn-primary" onclick="salvarDicionario()" data-bs-dismiss="modal">💾 Salvar no Navegador</button>
+        <button type="button" class="btn btn-primary fw-bold px-4" onclick="salvarDicionario()" data-bs-dismiss="modal">💾 Salvar na Nuvem</button>
       </div>
     </div>
   </div>
@@ -147,15 +195,15 @@
   let incidentesAtuais = {};
   let dicionarioEscolas = {};
 
-  // 1. ESCUTA OS NOMES DAS ESCOLAS (Dicionário na Nuvem)
+  // Escuta Nomes
   onValue(ref(db, 'dicionario_escolas'), (snapshot) => {
     if (snapshot.exists()) {
       dicionarioEscolas = snapshot.val();
-      atualizarDashboard(incidentesAtuais); // Atualiza a tela se os nomes chegarem depois
+      atualizarDashboard(incidentesAtuais);
     }
   });
 
-  // 2. ESCUTA OS INCIDENTES EM TEMPO REAL
+  // Escuta Incidentes
   onValue(ref(db, 'incidentes'), (snapshot) => {
     incidentesAtuais = snapshot.val() || {};
     atualizarDashboard(incidentesAtuais);
@@ -168,16 +216,11 @@
 
   window.toggleImportacao = () => {
     const area = document.getElementById('area-importacao');
+    const btn = document.getElementById('btnImportar');
     if (area.style.display === 'none' || area.style.display === '') {
-      area.style.display = 'block';
+      area.style.display = 'block'; btn.classList.add('active');
     } else {
-      area.style.display = 'none';
-    }
-  };
-
-  window.limparDados = () => {
-    if(confirm("ATENÇÃO: Isso apagará o painel para TODA A EQUIPE. Confirmar?")) {
-      set(ref(db, 'incidentes'), null);
+      area.style.display = 'none'; btn.classList.remove('active');
     }
   };
 
@@ -189,25 +232,20 @@
     document.getElementById('textoDicionario').value = texto;
   };
 
-  // 3. SALVA O DICIONÁRIO NO FIREBASE (Para todos verem)
   window.salvarDicionario = () => {
     const linhas = document.getElementById('textoDicionario').value.split('\n');
     let novoDicionario = {};
     linhas.forEach(linha => {
-      // Aceita separação por Ponto e Vírgula (;) ou por Tabulação (copiado direto do Excel)
       let delimitador = linha.includes('\t') ? '\t' : ';';
       let partes = linha.split(delimitador);
-      
       if (partes.length >= 2) {
         let cie = partes[0].trim().replace(/^0+/, ''); 
         let nome = partes[1].trim().toUpperCase();
         if (cie && nome) novoDicionario[cie] = nome;
       }
     });
-
-    // Envia o dicionário corrigido para a nuvem!
     set(ref(db, 'dicionario_escolas'), novoDicionario).then(() => {
-        alert("Lista de Escolas salva na nuvem com sucesso! Toda a equipe já pode ver os nomes.");
+        alert("Lista de Escolas salva na nuvem! Toda a equipe já pode ver.");
     }).catch(erro => alert("Erro ao salvar: " + erro));
   };
 
@@ -241,7 +279,7 @@
       
       if (!novosIncidentes[cie].equipamentos.includes(equipamento)) {
         novosIncidentes[cie].equipamentos.push(equipamento);
-        novosIncidentes[cie].duracoes.push(`<strong class="text-secondary">${equipamento}:</strong> ${duracao}`);
+        novosIncidentes[cie].duracoes.push(duracao);
       }
     }
 
@@ -261,7 +299,7 @@
     update(ref(db, 'incidentes/' + cie), { obs: texto });
     
     const textoOriginal = btnContext.innerText;
-    btnContext.innerHTML = "✅";
+    btnContext.innerHTML = "✅ SALVO";
     btnContext.classList.replace('btn-secondary', 'btn-success');
     setTimeout(() => {
       btnContext.innerText = textoOriginal;
@@ -277,26 +315,29 @@
     tbody.innerHTML = "";
 
     if (ciesAfetados.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-success fw-bold h5">✅ A rede está estabilizada. Nenhuma ocorrência no banco.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-success fw-bold h4">✅ REDE ESTÁVEL. TODOS OS SWITCHS ONLINE.</td></tr>`;
       return;
     }
 
     ciesAfetados.forEach(cie => {
-      const nome = dicionarioEscolas[cie] || `<span class="text-danger fw-bold">⚠ ESCOLA NÃO MAPEADA</span>`;
-      const eqTexto = incidentes[cie].equipamentos.map(eq => `<span class="badge-eq">${eq}</span>`).join('');
-      const duracaoTexto = incidentes[cie].duracoes.join('<br>');
+      const nome = dicionarioEscolas[cie] || `<span class="text-white">⚠ ESCOLA NÃO MAPEADA</span>`;
+      
+      // Envolve os badges em uma div para organizar as linhas se houver mais de um equipamento
+      const eqTexto = incidentes[cie].equipamentos.map(eq => `<div class="badge-eq">${eq}</div>`).join('<br>');
+      const duracaoTexto = incidentes[cie].duracoes.map(d => `<div class="badge-time">⏳ ${d}</div>`).join('<br>');
+      
       const obsSalva = incidentes[cie].obs || "";
 
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td class="fw-bold text-secondary">${cie}</td>
-        <td class="fw-bold">${nome}</td>
+        <td class="cie-text">${cie}</td>
+        <td class="escola-text">${nome}</td>
         <td>${eqTexto}</td>
-        <td class="text-warning" style="font-size: 0.9rem;">${duracaoTexto}</td>
+        <td>${duracaoTexto}</td>
         <td>
-          <div class="d-flex gap-2">
-            <input type="text" id="input_${cie}" class="input-obs" placeholder="Atendimento..." value="${obsSalva}">
-            <button class="btn btn-secondary text-nowrap" style="padding: 8px 15px;" onclick="salvarObs('${cie}', this)">Salvar</button>
+          <div class="d-flex gap-2 align-items-center">
+            <input type="text" id="input_${cie}" class="input-obs" placeholder="Ex: Técnico a caminho..." value="${obsSalva}">
+            <button class="btn btn-secondary fw-bold text-nowrap" style="padding: 10px 20px; border-radius: 8px;" onclick="salvarObs('${cie}', this)">SALVAR</button>
           </div>
         </td>
       `;
@@ -306,3 +347,4 @@
 </script>
 </body>
 </html>
+```
